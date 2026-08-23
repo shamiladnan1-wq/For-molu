@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Molu ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 25px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.card {
+    position: relative;
+    width: 90%;
+    max-width: 420px;
+    padding: 45px 25px;
+    text-align: center;
+    background: rgba(255,255,255,0.96);
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+.emoji {
+    font-size: 60px;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+h1 {
+    color: #ff3f68;
+    font-size: 29px;
+    margin: 20px 0 30px;
+}
+
+button {
+    border: none;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff3f68;
+    color: white;
+}
+
+#yes:hover {
+    transform: scale(1.1);
+}
+
+#no {
+    background: #ddd;
+    color: #444;
+    position: fixed;
+    z-index: 20;
+}
+
+#message {
+    display: none;
+}
+
+#message h2 {
+    color: #ff3f68;
+    font-size: 30px;
+}
+
+#message p {
+    color: #555;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.big-heart {
+    font-size: 80px;
+    animation: heartbeat 1s infinite;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts">
+    <div class="heart" style="left:10%; animation-delay:0s;">❤️</div>
+    <div class="heart" style="left:25%; animation-delay:2s;">💕</div>
+    <div class="heart" style="left:45%; animation-delay:1s;">💗</div>
+    <div class="heart" style="left:65%; animation-delay:3s;">❤️</div>
+    <div class="heart" style="left:85%; animation-delay:1.5s;">💖</div>
+</div>
+
+<div class="card">
+
+    <div id="question">
+
+        <div class="emoji">🥰</div>
+
+        <h1>
+            Molu, will you love me? ❤️
+        </h1>
+
+        <button id="yes" onclick="yesClicked()">
+            Yes ❤️
+        </button>
+
+        <button id="no" onmouseover="moveNo()" ontouchstart="moveNo()">
+            No 😜
+        </button>
+
+    </div>
+
+    <div id="message">
+
+        <div class="big-heart">❤️</div>
+
+        <h2>I knew it, Molu! 🥰</h2>
+
+        <p>
+            Shirinee, you just made my heart very happy. ❤️
+            <br><br>
+            From this moment...
+            <br>
+            you're officially stuck with me, Molu! 😌💕
+            <br><br>
+            ❤️ 💕 ❤️ 💕 ❤️
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+function moveNo() {
+
+    const button = document.getElementById("no");
+
+    const padding = 20;
+
+    const maxX = window.innerWidth - button.offsetWidth - padding;
+    const maxY = window.innerHeight - button.offsetHeight - padding;
+
+    const x = Math.max(padding, Math.random() * maxX);
+    const y = Math.max(padding, Math.random() * maxY);
+
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+function yesClicked() {
+
+    document.getElementById("question").style.display = "none";
+
+    document.getElementById("no").style.display = "none";
+
+    document.getElementById("message").style.display = "block";
+
+    createHearts();
+}
+
+function createHearts() {
+
+    for (let i = 0; i < 40; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.innerHTML = "❤️";
+
+        heart.style.position = "fixed";
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.bottom = "-30px";
+        heart.style.fontSize =
+            (20 + Math.random() * 30) + "px";
+
+        heart.style.animation = "float 4s linear";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }
+}
+
+</script>
+
+</body>
+</html>
